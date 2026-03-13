@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Name</title>
+    <style>
+        :root {
+            --bg-start: #0f172a;
+            --bg-end: #1e293b;
+            --card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --ring: #93c5fd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            color: var(--text-main);
+            padding: 24px;
+        }
+
+        .card {
+            width: min(480px, 100%);
+            background: var(--card);
+            border-radius: 18px;
+            padding: 32px 28px;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.35);
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 1.8rem;
+            line-height: 1.2;
+        }
+
+        p {
+            margin: 0 0 24px;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>What is your name?</h1>
+        <p>Enter your name to continue to your personalized welcome screen.</p>
+        <form action="/submit-name" method="POST">
+            <input type="text" name="username" placeholder="Type your name here..." required>
+            <button type="submit">Continue</button>
+        </form>
+    </main>
+</body>
+</html>
